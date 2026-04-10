@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Staff Form', ~{::section}, ~{::script})}">
+<head></head>
+<body>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Staff Form</h4>
+        <a href="/page/staff" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm w-100">
+        <div class="card-header bg-primary text-white fw-semibold">
+            Staff Information
+        </div>
+        <div class="card-body">
+            <form id="staffForm">
+
+                <input type="hidden" id="staffId">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Staff No</label>
+                    <input class="form-control" id="staffNo" placeholder="e.g. STF001">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input class="form-control" id="staffName" placeholder="Full name">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Age</label>
+                        <input class="form-control" id="staffAge" type="number" placeholder="Age">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Gender</label>
+                        <select class="form-select" id="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Status</label>
+                    <select class="form-select" id="status">
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Role ID</label>
+                        <input class="form-control" id="roleId" placeholder="Role ID">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Department ID</label>
+                        <input class="form-control" id="deptId" placeholder="Dept ID">
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save me-1"></i>Save
+                    </button>
+                    <a href="/page/staff" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<script type="module" th:src="@{/js/pages/staff-form.js}"></script>
+
+</body>
+</html>

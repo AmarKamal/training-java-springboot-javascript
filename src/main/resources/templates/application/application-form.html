@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Application Form', ~{::section}, ~{::script})}">
+<head></head>
+<body>
+
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0"><i class="bi bi-person-vcard me-2 text-primary"></i>Employee Application</h4>
+        <a href="/page/application/list" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+
+    <input type="hidden" id="appId">
+
+    <!-- STEP INDICATOR -->
+    <div class="d-flex align-items-center mb-4 gap-0">
+        <th:block th:each="tab, stat : ${ {'Personal','Contact','Employment','Education','Summary'} }">
+            <div th:id="'step-' + ${stat.index + 1}"
+                 class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+                 th:classappend="${stat.index == 0} ? 'bg-primary text-white' : 'bg-light text-muted border'"
+                 style="width:36px;height:36px;font-size:0.85rem;" th:text="${stat.index + 1}"></div>
+            <div class="flex-fill border-top mx-1" th:if="${!stat.last}"></div>
+        </th:block>
+    </div>
+
+    <!-- TAB PANELS -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <!-- SECTION 1: Personal Info -->
+            <div id="tab-1">
+                <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">
+                    <i class="bi bi-person-fill me-2"></i>Personal Information
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('fullName','Full Name','text','Enter full name')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('icNumber','IC Number','text','e.g. 900101-14-5678')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-date('dateOfBirth','Date of Birth')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-select-static('nationality','Nationality', ${ {{'Malaysian','Malaysian'},{'Non-Malaysian','Non-Malaysian'}} })}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-radio('gender','Gender', ${ {{'M','Male'},{'F','Female'}} })}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Contact -->
+            <div id="tab-2" class="d-none">
+                <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">
+                    <i class="bi bi-telephone-fill me-2"></i>Contact Details
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-email('email','Email Address')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('phone','Phone Number','tel','e.g. 0123456789')}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-textarea('address','Address','Enter full address')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('city','City','text','e.g. Kuala Lumpur')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('postcode','Postcode','text','e.g. 50000')}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Employment -->
+            <div id="tab-3" class="d-none">
+                <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">
+                    <i class="bi bi-briefcase-fill me-2"></i>Employment Details
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('position','Position / Job Title','text','e.g. Software Engineer')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-select-dynamic('deptId','Department')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-date('joinDate','Join Date')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-number('salary','Basic Salary (RM)','e.g. 3000.00')}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-select-static('employmentType','Employment Type', ${ {{'Full Time','Full Time'},{'Part Time','Part Time'},{'Contract','Contract'}} })}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: Education -->
+            <div id="tab-4" class="d-none">
+                <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">
+                    <i class="bi bi-mortarboard-fill me-2"></i>Education &amp; Skills
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-select-static('educationLevel','Education Level', ${ {{'SPM','SPM'},{'Diploma','Diploma'},{'Degree','Degree'},{'Masters','Masters'},{'PhD','PhD'}} })}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-text('institution','Institution / University','text','e.g. UTM')}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-textarea('skills','Skills','List your skills, e.g. Java, SQL, Excel')}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-checkbox-group('Languages Spoken', ${ {{'langEnglish','English'},{'langMalay','Malay'},{'langMandarin','Mandarin'}} })}"></div>
+                    </div>
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-checkbox('hasCertification','I have professional certification(s)')}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Summary -->
+            <div id="tab-5" class="d-none">
+                <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">
+                    <i class="bi bi-clipboard-check-fill me-2"></i>Summary &amp; Status
+                </h6>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div th:replace="~{fragments/form-fields :: field-textarea('remarks','Remarks / Notes','Any additional notes')}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div th:replace="~{fragments/form-fields :: field-select-static('status','Status', ${ {{'1','Active'},{'0','Inactive'}} })}"></div>
+                    </div>
+                </div>
+
+                <!-- Review Summary -->
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Please review all information before submitting.
+                    <div id="summaryPreview" class="mt-2 small"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NAV BUTTONS -->
+        <div class="card-footer bg-white d-flex justify-content-between">
+            <button id="btnPrev" class="btn btn-outline-secondary d-none">
+                <i class="bi bi-arrow-left me-1"></i>Previous
+            </button>
+            <div class="ms-auto d-flex gap-2">
+                <button id="btnNext" class="btn btn-primary">
+                    Next <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+                <button id="btnSubmit" class="btn btn-success d-none">
+                    <i class="bi bi-save me-1"></i>Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script type="module" th:src="@{/js/pages/application-form.js}"></script>
+
+</body>
+</html>

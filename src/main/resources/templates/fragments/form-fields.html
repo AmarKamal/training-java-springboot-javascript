@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- ============================================================
+     REUSABLE FORM FIELD FRAGMENTS
+     Usage: <div th:replace="~{fragments/form-fields :: FRAGMENT_NAME(params)}"></div>
+     ============================================================ -->
+
+<!-- TEXT / TEL / IC -->
+<div th:fragment="field-text(fieldId, fieldLabel, fieldType, fieldPlaceholder)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <input class="form-control"
+           th:id="${fieldId}"
+           th:name="${fieldId}"
+           th:type="${fieldType}"
+           th:placeholder="${fieldPlaceholder}">
+</div>
+
+<!-- EMAIL -->
+<div th:fragment="field-email(fieldId, fieldLabel)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <input class="form-control" type="email"
+           th:id="${fieldId}"
+           th:name="${fieldId}"
+           placeholder="e.g. name@email.com">
+</div>
+
+<!-- NUMBER -->
+<div th:fragment="field-number(fieldId, fieldLabel, fieldPlaceholder)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <input class="form-control" type="number" step="0.01"
+           th:id="${fieldId}"
+           th:name="${fieldId}"
+           th:placeholder="${fieldPlaceholder}">
+</div>
+
+<!-- DATE -->
+<div th:fragment="field-date(fieldId, fieldLabel)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <input class="form-control" type="date"
+           th:id="${fieldId}"
+           th:name="${fieldId}">
+</div>
+
+<!-- TEXTAREA -->
+<div th:fragment="field-textarea(fieldId, fieldLabel, fieldPlaceholder)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <textarea class="form-control" rows="3"
+              th:id="${fieldId}"
+              th:name="${fieldId}"
+              th:placeholder="${fieldPlaceholder}"></textarea>
+</div>
+
+<!-- SELECT (dynamic - JS populates options) -->
+<div th:fragment="field-select-dynamic(fieldId, fieldLabel)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <select class="form-select" th:id="${fieldId}" th:name="${fieldId}">
+        <option value="">-- Select --</option>
+    </select>
+</div>
+
+<!-- SELECT (static options passed as list of [value, label] pairs) -->
+<div th:fragment="field-select-static(fieldId, fieldLabel, options)" class="mb-3">
+    <label th:for="${fieldId}" class="form-label fw-semibold small text-secondary" th:text="${fieldLabel}"></label>
+    <select class="form-select" th:id="${fieldId}" th:name="${fieldId}">
+        <option value="">-- Select --</option>
+        <option th:each="opt : ${options}" th:value="${opt[0]}" th:text="${opt[1]}"></option>
+    </select>
+</div>
+
+<!-- RADIO GROUP (options = list of [value, label] pairs) -->
+<div th:fragment="field-radio(fieldId, fieldLabel, options)" class="mb-3">
+    <label class="form-label fw-semibold small text-secondary d-block" th:text="${fieldLabel}"></label>
+    <div class="d-flex gap-4">
+        <div th:each="opt : ${options}" class="form-check">
+            <input class="form-check-input" type="radio"
+                   th:name="${fieldId}"
+                   th:id="${fieldId + '_' + opt[0]}"
+                   th:value="${opt[0]}">
+            <label class="form-check-label" th:for="${fieldId + '_' + opt[0]}" th:text="${opt[1]}"></label>
+        </div>
+    </div>
+</div>
+
+<!-- SINGLE CHECKBOX -->
+<div th:fragment="field-checkbox(fieldId, fieldLabel)" class="mb-3 form-check">
+    <input class="form-check-input" type="checkbox"
+           th:id="${fieldId}"
+           th:name="${fieldId}"
+           value="1">
+    <label class="form-check-label fw-semibold" th:for="${fieldId}" th:text="${fieldLabel}"></label>
+</div>
+
+<!-- CHECKBOX GROUP (options = list of [fieldId, label] pairs) -->
+<div th:fragment="field-checkbox-group(groupLabel, options)" class="mb-3">
+    <label class="form-label fw-semibold small text-secondary d-block" th:text="${groupLabel}"></label>
+    <div class="d-flex gap-4 flex-wrap">
+        <div th:each="opt : ${options}" class="form-check">
+            <input class="form-check-input" type="checkbox"
+                   th:id="${opt[0]}"
+                   th:name="${opt[0]}"
+                   value="1">
+            <label class="form-check-label" th:for="${opt[0]}" th:text="${opt[1]}"></label>
+        </div>
+    </div>
+</div>
+
+</html>
